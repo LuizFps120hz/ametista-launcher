@@ -18,6 +18,7 @@
 </head>
 <body>
 <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-orb" id="bg-orb" aria-hidden="true"></div>
 <div class="bg-vignette" aria-hidden="true"></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
@@ -73,20 +74,24 @@
 
     <div class="stage" id="stage">
       <div class="stage-glow" aria-hidden="true"></div>
-      <div class="float-chip chip-1" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-        Fabric &amp; Java automáticos
-      </div>
-      <div class="float-chip chip-2" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        Mods sempre atualizados
-      </div>
-      <figure class="shot" id="shot-tilt">
-        <div class="shot-inner">
-          <img src="assets/screenshot.png" width="959" height="601" alt="Tela principal do Ametista: um pack selecionado com o botão Jogar e, à direita, a lista de packs.">
+      <figure class="shot-wrap">
+        <div class="shot" id="shot-tilt">
+          <div class="shot-inner">
+            <img src="assets/screenshot.png" width="959" height="601" alt="Tela principal do Ametista: um pack selecionado com o botão Jogar e, à direita, a lista de packs.">
+          </div>
         </div>
+        <figcaption class="stage-meta">
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            Fabric &amp; Java automáticos
+          </span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Mods sempre atualizados
+          </span>
+          <span class="meta-caption">Interface real — clique no fundo para pulsar o cristal</span>
+        </figcaption>
       </figure>
-      <figcaption style="margin-top:14px;font-size:13px;color:var(--fg-faint)">Interface real do Ametista — packs isolados, visual limpo e botão Jogar direto.</figcaption>
     </div>
   </section>
 
@@ -98,12 +103,12 @@
     </div>
 
     <div class="bento">
-      <article class="card card-wide">
+      <article class="card">
         <div class="icon-box" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         </div>
-        <h3>Modpacks sincronizados automaticamente</h3>
-        <p>Antes de cada partida, o Ametista sincroniza os mods no formato <a href="https://packwiz.infra.link/">packwiz</a> direto do catálogo definido pelo mantenedor. Ninguém precisa ficar baixando `.zip` nem conferindo versão na mão.</p>
+        <h3>Modpacks sincronizados</h3>
+        <p>Antes de cada partida, o Ametista sincroniza os mods no formato <a href="https://packwiz.infra.link/">packwiz</a> direto do catálogo. Sem baixar <code>.zip</code> na mão.</p>
       </article>
 
       <article class="card">
@@ -138,12 +143,12 @@
         <p>Cada pack tem seus próprios mundos, mods e configurações — zero bagunça entre servidores diferentes.</p>
       </article>
 
-      <article class="card card-wide">
+      <article class="card">
         <div class="icon-box" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2l3 2.5L19 5l.5 4L22 12l-2.5 3L19 19l-4 .5L12 22l-3-2.5L5 19l-.5-4L2 12l2.5-3L5 5l4-.5Z"/></svg>
         </div>
-        <h3>Sem loja de mods, só o que importa</h3>
-        <p>O launcher exibe apenas os packs curados pelo mantenedor. Mais leve, mais rápido para abrir e com garantia de compatibilidade para todo o grupo.</p>
+        <h3>Sem loja de mods</h3>
+        <p>Exibe apenas os packs curados pelo mantenedor. Mais leve, mais rápido e compatível para todo o grupo.</p>
       </article>
     </div>
   </section>
