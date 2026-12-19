@@ -4,88 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ametista · Launcher para Minecraft: Java Edition</title>
-<meta name="description" content="Ametista é um launcher para Minecraft: Java Edition, para Linux e Windows. Faz login com a conta Microsoft, instala o jogo e mantém os mods de cada pack atualizados.">
-<meta name="theme-color" content="#0B0B12">
+<meta name="description" content="Ametista é um launcher leve para Minecraft: Java Edition, para Linux e Windows. Login oficial com a conta Microsoft, instalação automática e modpacks sempre sincronizados.">
+<meta name="theme-color" content="#06050B">
+<meta property="og:title" content="Ametista · Launcher para Minecraft: Java Edition">
+<meta property="og:description" content="Leve, direto e seguro. Login oficial Microsoft, Fabric e Java automáticos, modpacks atualizados antes de cada partida.">
+<meta property="og:image" content="assets/screenshot.png">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-vignette" aria-hidden="true"></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top">
   <div class="col top-in">
-    <a class="logo" href="./"><img src="assets/icon.png" width="24" height="24" alt="">Ametista</a>
-    <a class="top-link" href="https://github.com/LuizFps120hz/ametista-launcher">GitHub</a>
+    <a class="logo" href="./"><img src="assets/icon.png" width="26" height="26" alt="">Ametista</a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="top-link hide-sm" href="#recursos">Recursos</a>
+      <a class="top-link hide-sm" href="#seguranca">Segurança</a>
+      <a class="top-link hide-sm" href="#requisitos">Requisitos</a>
+      <a class="top-link hide-sm" href="#duvidas">Dúvidas</a>
+      <a class="top-link gh" href="https://github.com/LuizFps120hz/ametista-launcher">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.1c-3.34.73-4.04-1.6-4.04-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.9 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.82.58A12 12 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </nav>
   </div>
 </header>
 
 <main id="conteudo" class="col">
-  <section class="intro" aria-labelledby="t-intro">
-    <h1 id="t-intro">Ametista</h1>
-    <p class="desc">Launcher para Minecraft: Java Edition, para Linux e Windows. Faz login com a conta Microsoft, instala o jogo e mantém os mods de cada pack atualizados.</p>
+  <section class="hero" aria-labelledby="t-intro">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Minecraft: Java Edition · Linux &amp; Windows</span>
+      <h1 id="t-intro">Ametista</h1>
+      <p class="desc">Um launcher leve, direto e sem distrações. Login oficial com a conta Microsoft, Java e Fabric instalados sozinhos e modpacks sempre sincronizados antes de jogar.</p>
 
-    <div class="dl" id="dl">
-      <div class="split" id="split">
-        <a class="btn split-main" id="dl-main" href="https://github.com/LuizFps120hz/ametista-launcher/releases" aria-disabled="true">Carregando…</a>
-        <button class="btn split-more" id="dl-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dl-menu" aria-label="Outras opções de download" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <ul class="menu" id="dl-menu" role="menu" aria-label="Outras opções de download" hidden></ul>
+      <div class="dl" id="dl">
+        <div class="split" id="split">
+          <a class="btn split-main" id="dl-main" href="https://github.com/LuizFps120hz/ametista-launcher/releases" aria-disabled="true">Carregando…</a>
+          <button class="btn split-more" id="dl-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dl-menu" aria-label="Outras opções de download" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="menu" id="dl-menu" role="menu" aria-label="Outras opções de download" hidden></ul>
+        </div>
+        <p class="dl-info" id="dl-info" aria-live="polite"></p>
       </div>
-      <p class="dl-info" id="dl-info" aria-live="polite"></p>
+
+      <div class="trust-row" aria-label="Destaques">
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          OAuth 2.0 oficial Microsoft
+        </span>
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Zero telemetria
+        </span>
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+          Sync automático packwiz
+        </span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="float-chip chip-1" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        Fabric &amp; Java automáticos
+      </div>
+      <div class="float-chip chip-2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        Mods sempre atualizados
+      </div>
+      <figure class="shot" id="shot-tilt">
+        <div class="shot-inner">
+          <img src="assets/screenshot.png" width="959" height="601" alt="Tela principal do Ametista: um pack selecionado com o botão Jogar e, à direita, a lista de packs.">
+        </div>
+      </figure>
+      <figcaption style="margin-top:14px;font-size:13px;color:var(--fg-faint)">Interface real do Ametista — packs isolados, visual limpo e botão Jogar direto.</figcaption>
     </div>
   </section>
 
-  <figure class="shot">
-    <img src="assets/screenshot.png" width="959" height="601" alt="Tela principal do Ametista: um pack selecionado com o botão Jogar e, à direita, a lista de packs.">
-    <figcaption>Tela principal</figcaption>
-  </figure>
+  <section class="block reveal" id="recursos" aria-labelledby="t-faz">
+    <div class="sec-head">
+      <span class="sec-kicker">Recursos</span>
+      <h2 id="t-faz">Tudo pronto antes de você clicar em Jogar</h2>
+      <p>Menos configuração manual, menos conflito de mod e todo mundo exatamente na mesma versão.</p>
+    </div>
 
-  <section aria-labelledby="t-faz">
-    <h2 id="t-faz">O que ele faz</h2>
-    <ul class="list">
-      <li>Faz login com a conta Microsoft, pelo navegador.</li>
-      <li>Baixa o jogo dos servidores da Mojang e confere o hash de cada arquivo.</li>
-      <li>Instala o Fabric e a versão do Java que cada pack precisa.</li>
-      <li>Antes de cada partida, sincroniza os mods do pack (formato <a href="https://packwiz.infra.link/">packwiz</a>).</li>
-      <li>Guarda cada pack numa pasta própria, com mundos e configurações separados.</li>
-      <li>Mostra apenas os packs definidos pelo mantenedor. Não há loja de mods.</li>
-    </ul>
+    <div class="bento">
+      <article class="card card-wide">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </div>
+        <h3>Modpacks sincronizados automaticamente</h3>
+        <p>Antes de cada partida, o Ametista sincroniza os mods no formato <a href="https://packwiz.infra.link/">packwiz</a> direto do catálogo definido pelo mantenedor. Ninguém precisa ficar baixando `.zip` nem conferindo versão na mão.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Login Microsoft oficial</h3>
+        <p>Autenticação pelo navegador do sistema usando OAuth 2.0 com PKCE. Sua senha nunca passa pelo launcher.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        </div>
+        <h3>Direto da Mojang, com hash</h3>
+        <p>Baixa os arquivos oficiais do jogo e verifica a integridade de cada um antes de abrir o Minecraft.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Fabric e Java prontos</h3>
+        <p>Instala o Fabric e baixa automaticamente a versão certa do Java (Eclipse Temurin via Adoptium).</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Pastas isoladas por pack</h3>
+        <p>Cada pack tem seus próprios mundos, mods e configurações — zero bagunça entre servidores diferentes.</p>
+      </article>
+
+      <article class="card card-wide">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2l3 2.5L19 5l.5 4L22 12l-2.5 3L19 19l-4 .5L12 22l-3-2.5L5 19l-.5-4L2 12l2.5-3L5 5l4-.5Z"/></svg>
+        </div>
+        <h3>Sem loja de mods, só o que importa</h3>
+        <p>O launcher exibe apenas os packs curados pelo mantenedor. Mais leve, mais rápido para abrir e com garantia de compatibilidade para todo o grupo.</p>
+      </article>
+    </div>
   </section>
 
-  <section aria-labelledby="t-login">
-    <h2 id="t-login">Login e privacidade</h2>
-    <p>O login segue o fluxo oficial da Microsoft para aplicativos de desktop (OAuth 2.0 com PKCE). O Ametista não tem senha de aplicativo nem servidor próprio.</p>
-    <ol class="flow">
-      <li>O navegador abre <code>login.microsoftonline.com</code> e você entra na sua conta.</li>
-      <li>A Microsoft devolve o acesso para o próprio computador (<code>http://localhost</code>).</li>
-      <li>O Ametista obtém os tokens do Xbox Live e dos serviços do Minecraft.</li>
-      <li>Ele confere se a conta tem o Minecraft: Java Edition e carrega o perfil.</li>
-    </ol>
-    <ul class="list">
-      <li>A senha é digitada só no site da Microsoft.</li>
-      <li>Os tokens ficam no cofre de senhas do sistema (Secret Service no Linux, Gerenciador de Credenciais no Windows). Sair da conta apaga todos.</li>
-      <li>Não há telemetria. O launcher se conecta apenas a Microsoft, Xbox Live, Mojang, Fabric, Adoptium (Java) e ao catálogo de packs.</li>
-      <li>Contas offline não são suportadas.</li>
-    </ul>
+  <section class="block reveal" id="seguranca" aria-labelledby="t-login">
+    <div class="sec-head">
+      <span class="sec-kicker">Login e privacidade</span>
+      <h2 id="t-login">Transparência total da autenticação ao jogo</h2>
+      <p>O Ametista segue o fluxo oficial da Microsoft para aplicativos de desktop (OAuth 2.0 com PKCE). Não existe senha de aplicativo nem servidor intermediário.</p>
+    </div>
+
+    <div class="security-grid">
+      <ol class="flow">
+        <li>
+          <span class="step-num" aria-hidden="true">01</span>
+          <div><strong>Login no site oficial</strong>O navegador abre <code>login.microsoftonline.com</code> e você entra direto na sua conta Microsoft.</div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">02</span>
+          <div><strong>Retorno local no seu PC</strong>A Microsoft devolve a autorização apenas para <code>http://localhost</code> na própria máquina.</div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">03</span>
+          <div><strong>Tokens do Xbox Live &amp; Minecraft</strong>O Ametista troca o código pelos tokens necessários para autenticar nos serviços do jogo.</div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">04</span>
+          <div><strong>Validação e perfil</strong>Confere se a conta possui Minecraft: Java Edition e carrega seu nick e skin.</div>
+        </li>
+      </ol>
+
+      <aside class="privacy-panel" aria-label="Garantias de privacidade">
+        <h3>O que fica protegido</h3>
+        <ul class="checks">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Sua senha é digitada somente no site da Microsoft.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Tokens salvos no cofre de senhas do sistema (Secret Service no Linux, Gerenciador de Credenciais no Windows).</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Sair da conta apaga todos os tokens armazenados localmente.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Zero telemetria: só conecta a Microsoft, Xbox Live, Mojang, Fabric, Adoptium e ao catálogo de packs.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Contas offline (“piratas”) não são suportadas.</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
   </section>
 
-  <section aria-labelledby="t-req">
-    <h2 id="t-req">Requisitos</h2>
-    <dl class="req">
-      <div><dt>Windows</dt><dd>Windows 10 ou 11, 64 bits.</dd></div>
-      <div><dt>Linux</dt><dd>x86_64. AppImage para qualquer distribuição, ou .deb para Debian, Ubuntu e derivados.</dd></div>
-      <div><dt>Memória</dt><dd>4 GB de RAM ou mais (8 GB para packs grandes).</dd></div>
-      <div><dt>Conta</dt><dd>Conta Microsoft com o Minecraft: Java Edition.</dd></div>
-      <div><dt>Java</dt><dd>Não precisa instalar. O launcher baixa a versão certa.</dd></div>
+  <section class="block reveal" id="requisitos" aria-labelledby="t-req">
+    <div class="sec-head">
+      <span class="sec-kicker">Requisitos</span>
+      <h2 id="t-req">Leve o suficiente para rodar em qualquer máquina</h2>
+    </div>
+
+    <dl class="req-grid">
+      <div class="req-card"><dt>Windows</dt><dd>Windows 10 ou 11, 64 bits (.exe ou .msi).</dd></div>
+      <div class="req-card"><dt>Linux</dt><dd>x86_64. AppImage (qualquer distro) ou .deb.</dd></div>
+      <div class="req-card"><dt>Memória</dt><dd>4 GB de RAM ou mais (8 GB para packs grandes).</dd></div>
+      <div class="req-card"><dt>Conta</dt><dd>Conta Microsoft com Minecraft: Java Edition.</dd></div>
+      <div class="req-card"><dt>Java</dt><dd>Incluso sob demanda. O launcher baixa a versão certa.</dd></div>
     </dl>
   </section>
 
-  <section aria-labelledby="t-faq">
-    <h2 id="t-faq">Dúvidas</h2>
+  <section class="block reveal" id="duvidas" aria-labelledby="t-faq">
+    <div class="sec-head">
+      <span class="sec-kicker">Dúvidas frequentes</span>
+      <h2 id="t-faq">Antes de abrir pela primeira vez</h2>
+    </div>
+
     <div class="faq">
       <details><summary>O Windows mostra um aviso ao abrir o instalador</summary><p>O instalador ainda não tem assinatura digital, então o SmartScreen pode avisar. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></details>
       <details><summary>Como abrir o AppImage no Linux</summary><p>Dê permissão de execução (botão direito → Propriedades → Permitir executar como programa, ou <code>chmod +x</code> no terminal) e abra o arquivo.</p></details>
@@ -94,16 +232,25 @@
     </div>
   </section>
 
-  <section aria-labelledby="t-problemas">
-    <h2 id="t-problemas">Problemas</h2>
-    <p>Se algo não funcionar, abra uma <a href="https://github.com/LuizFps120hz/ametista-launcher/issues">issue no GitHub</a> com o que aconteceu e o seu sistema operacional.</p>
+  <section class="cta reveal" aria-labelledby="t-problemas">
+    <div class="cta-copy">
+      <h2 id="t-problemas">Encontrou algum problema?</h2>
+      <p>Abra uma issue no GitHub informando o que aconteceu e o seu sistema operacional para ajudar a corrigir rápido.</p>
+    </div>
+    <a class="cta-btn" href="https://github.com/LuizFps120hz/ametista-launcher/issues">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      Reportar no GitHub
+    </a>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="col">
-    <p>Não é um produto oficial do Minecraft. Não aprovado nem associado à Mojang ou à Microsoft.</p>
-    <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  <div class="col foot-in">
+    <div class="foot-notes">
+      <p>Não é um produto oficial do Minecraft. Não aprovado nem associado à Mojang ou à Microsoft.</p>
+      <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+    <a href="https://github.com/LuizFps120hz/ametista-launcher">ametista-launcher</a>
   </div>
 </footer>
 

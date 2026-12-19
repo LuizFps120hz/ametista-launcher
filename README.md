@@ -2,7 +2,7 @@
 
 **A lightweight launcher for Minecraft: Java Edition, with official Microsoft login and curated, auto-updating modpacks.**
 
-**Download:** https://luizfps120hz.github.io/ametista-launcher/
+**Download:** https://ametista-launcher.pages.dev/
 
 ![Ametista main screen](assets/screenshot.png)
 
@@ -60,7 +60,7 @@ Java is downloaded automatically when needed.
 
 ## Download
 
-Get the latest version on the [download page](https://luizfps120hz.github.io/ametista-launcher/)
+Get the latest version on the [download page](https://ametista-launcher.pages.dev/)
 or in [Releases](https://github.com/LuizFps120hz/ametista-launcher/releases).
 
 ---
@@ -75,7 +75,7 @@ or in [Releases](https://github.com/LuizFps120hz/ametista-launcher/releases).
   atualiza os mods do pack automaticamente antes de cada partida.
 - **Sem loja de mods:** você recebe os packs escolhidos pelo mantenedor.
 - **Contas offline/piratas não são suportadas.**
-- **Download:** https://luizfps120hz.github.io/ametista-launcher/
+- **Download:** https://ametista-launcher.pages.dev/
 
 ---
 

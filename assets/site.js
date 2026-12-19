@@ -160,3 +160,172 @@
       more.hidden = true;
     });
 })();
+
+/* Immersive visual enhancements: faceted crystal mesh canvas, card spotlight,
+   hero screenshot 3D tilt, and scroll reveals. Honors prefers-reduced-motion. */
+(function () {
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- scroll reveals -------------------------------------------------------
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  // ---- bento card spotlight -------------------------------------------------
+  document.querySelectorAll('.card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // ---- hero screenshot subtle 3D tilt ---------------------------------------
+  const stage = document.getElementById('stage');
+  const shot = document.getElementById('shot-tilt');
+  if (stage && shot && !reduced) {
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      shot.style.transform = `rotateX(${(-y * 5.5).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+    });
+    stage.addEventListener('pointerleave', () => {
+      shot.style.transform = '';
+    });
+  }
+
+  // ---- low-poly crystalline mesh canvas -------------------------------------
+  const canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
+  let pts = [];
+  const pointer = { x: 0.5, y: 0.35 };
+
+  function seed() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cols = Math.max(7, Math.round(w / 150));
+    const rows = Math.max(6, Math.round(h / 140));
+    const cellW = w / (cols - 1);
+    const cellH = h / (rows - 1);
+    pts = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const edge = r === 0 || r === rows - 1 || c === 0 || c === cols - 1;
+        const jx = edge ? 0 : (Math.random() - 0.5) * cellW * 0.65;
+        const jy = edge ? 0 : (Math.random() - 0.5) * cellH * 0.65;
+        pts.push({
+          bx: c * cellW + jx,
+          by: r * cellH + jy,
+          x: c * cellW + jx,
+          y: r * cellH + jy,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.28 + Math.random() * 0.35,
+          amp: edge ? 0 : 12 + Math.random() * 14,
+          col: c,
+          row: r,
+          cols,
+          rows,
+        });
+      }
+    }
+  }
+
+  function idx(r, c, cols) { return r * cols + c; }
+
+  function drawTri(a, b, c, t) {
+    const cx = (a.x + b.x + c.x) / 3;
+    const cy = (a.y + b.y + c.y) / 3;
+    const dx = cx / w - pointer.x;
+    const dy = cy / h - pointer.y;
+    const dist = Math.hypot(dx, dy);
+    const glow = Math.max(0, 1 - dist / 0.52);
+
+    const wave = 0.5 + 0.5 * Math.sin(t * 0.6 + cx * 0.008 + cy * 0.006);
+    const alpha = 0.018 + wave * 0.024 + glow * 0.075;
+    const blueMix = Math.max(0, Math.min(1, cx / w));
+    const r = Math.round(96 + (59 - 96) * blueMix + glow * 65);
+    const g = Math.round(48 + (108 - 48) * blueMix + glow * 30);
+    const bl = Math.round(190 + (235 - 190) * blueMix + glow * 45);
+
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.lineTo(c.x, c.y);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(${r},${g},${bl},${alpha.toFixed(4)})`;
+    ctx.fill();
+    ctx.strokeStyle = `rgba(196,176,255,${(0.032 + glow * 0.11).toFixed(4)})`;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
+  function render(now) {
+    const t = now * 0.001;
+    ctx.clearRect(0, 0, w, h);
+    if (!pts.length) return;
+    const cols = pts[0].cols;
+    const rows = pts[0].rows;
+
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x = p.bx + Math.sin(t * p.speed + p.phase) * p.amp;
+      p.y = p.by + Math.cos(t * p.speed * 0.85 + p.phase) * p.amp;
+    }
+
+    for (let r = 0; r < rows - 1; r++) {
+      for (let c = 0; c < cols - 1; c++) {
+        const a = pts[idx(r, c, cols)];
+        const b = pts[idx(r, c + 1, cols)];
+        const d = pts[idx(r + 1, c, cols)];
+        const e = pts[idx(r + 1, c + 1, cols)];
+        if ((r + c) % 2 === 0) {
+          drawTri(a, b, e, t);
+          drawTri(a, e, d, t);
+        } else {
+          drawTri(a, b, d, t);
+          drawTri(b, e, d, t);
+        }
+      }
+    }
+
+    if (!reduced) requestAnimationFrame(render);
+  }
+
+  window.addEventListener('resize', () => {
+    seed();
+    if (reduced) render(0);
+  });
+  if (!reduced) {
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX / Math.max(1, w);
+      pointer.y = e.clientY / Math.max(1, h);
+    }, { passive: true });
+  }
+
+  seed();
+  requestAnimationFrame(render);
+})();
